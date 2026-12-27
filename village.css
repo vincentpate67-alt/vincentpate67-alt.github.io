@@ -1,0 +1,125 @@
+@font-face {
+  font-family: Jersey;
+  src: url("/amber/jersey.ttf") format("truetype");
+  font-display: swap;
+}
+:root {
+  --ink: #322040;
+  --gold: #ffdf78;
+  --paper: #fff5dc;
+  --pixel: Jersey, "Trebuchet MS", sans-serif;
+  --stroke: 0 3px #312038, 2px 0 #312038, -2px 0 #312038, 0 -2px #312038, 0 5px 0 #301e4366;
+}
+* { box-sizing: border-box }
+body,h1,h2,h3,p,dd,dl { margin: 0 }
+body { color: var(--ink); background: var(--paper); font: 17px/1.55 system-ui, sans-serif }
+a { color: inherit; text-underline-offset: .21em }
+a:focus-visible { outline: 4px solid #129290; outline-offset: 6px }
+img { display: block; max-width: 100%; height: auto }
+h1,h2,h3,.top,.button,footer { font-family: var(--pixel); font-weight: normal; line-height: 1 }
+.scene {
+  position: relative; isolation: isolate;
+  height: max(540px, 51.136vw);
+  background: #463261; color: var(--paper);
+  border-bottom: 5px solid var(--ink);
+}
+.village,.scene::before,.scene::after {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 58% center; z-index: -3;
+}
+.scene::before {
+  content: ""; z-index: -2;
+  background: linear-gradient(90deg, #261540b5, #321c4b65 33%, transparent 58%);
+}
+.scene::after {
+  content: ""; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(2px 2px at 24px 12px,#fff 85%,transparent),
+                    radial-gradient(1.5px 1.5px at 96px 70px,#fffc 85%,transparent),
+                    radial-gradient(1px 1px at 145px 80px,#fffd 90%,transparent);
+  background-size: 292px 220px,198px 162px,169px 110px;
+  animation: neige 13s linear infinite;
+}
+@keyframes neige { to { background-position: 0 440px, 0 162px, 0 110px } }
+.top,.location,.actions,.button,footer,.tip,dl div { display: flex; align-items: center }
+.top { justify-content: space-between; padding: clamp(17px,2.1vw,44px) 4%; font-size: clamp(22px,2.2vw,40px); text-shadow: var(--stroke) }
+.location { gap: .42em }
+.location img { width: 1.2em; filter: drop-shadow(0 3px #22143166) }
+.top a { font-size: .88em; text-decoration: none }
+.top a:hover { color: var(--gold) }
+.down { display: inline-block; width: .43em; height: .43em; border: solid var(--paper); border-width: 0 .14em .14em 0; transform: translateY(-.1em) rotate(45deg); filter: drop-shadow(1px 2px #312039) }
+.welcome { position: absolute; left: 3%; top: 50%; width: 43%; text-align: center; transform: translateY(-48%) }
+h1 img { width: 94%; margin: auto; filter: drop-shadow(0 6px 0 #2b153d55) }
+.welcome p { margin: .6em auto .95em; text-shadow: var(--stroke); font: clamp(23px,2.1vw,44px)/1.08 var(--pixel) }
+.actions { justify-content: center; gap: clamp(14px,1.3vw,26px) }
+.button {
+  --base: #51416c; --edge: #362746; --light: #7d6796;
+  display: inline-flex; gap: .4em; justify-content: center;
+  font-size: clamp(24px,2.4vw,48px); padding: .36em .74em .4em;
+  color: var(--paper); background: var(--base); border: 3px solid #30203d;
+  border-radius: .4em; text-decoration: none;
+  box-shadow: inset 0 3px var(--light), inset 0 -4px #35143526, 0 4px var(--edge), 0 7px #30203d, 0 11px #37184842;
+  transition: transform .14s ease-out;
+}
+.play { --base: var(--gold); --light: #fff6bd; --edge: #e58432; color: var(--ink); padding-inline: 1em }
+.play span { width: .51em; height: .61em; background: currentColor; clip-path: polygon(0 0,28% 0,28% 13%,52% 13%,52% 26%,76% 26%,76% 39%,100% 39%,100% 61%,76% 61%,76% 74%,52% 74%,52% 87%,28% 87%,28% 100%,0 100%) }
+.keys svg { width: .88em }
+.button:hover { transform: translateY(-3px); filter: brightness(1.07) }
+.button:active { transform: translateY(3px) }
+.wrap { width: min(1116px,90%); margin-inline: auto }
+.guide,.controls { padding-block: clamp(40px,5vw,74px) }
+h2 { text-align: center; font-size: clamp(41px,4.3vw,67px) }
+h2::before,h2::after { content: ""; display: inline-block; margin: 0 .4em; width: .45em; height: .5em; background: #ffb539; clip-path: polygon(40% 0,60% 0,60% 23%,75% 23%,75% 40%,100% 40%,100% 60%,75% 60%,75% 77%,60% 77%,60% 100%,40% 100%,40% 77%,25% 77%,25% 60%,0 60%,0 40%,25% 40%,25% 23%,40% 23%) }
+.intro { text-align: center; margin: .6em auto 2.1em; max-width: 42em }
+.places { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3% }
+.places img { border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 5px #dfb98e; margin-bottom: 23px }
+h3 { font-size: 36px; margin-bottom: 9px }
+article p + p { margin-top: .75em }
+kbd { font: 1.26em/1 var(--pixel); background: #fff9e4; color: var(--ink); padding: 0 .22em; border: 1px solid #97736b; border-radius: 4px; box-shadow: 0 2px #b58e7d; white-space: nowrap }
+.tip { gap: 22px; background: #f7e5bf; padding: 24px 30px; border-radius: 13px; margin-top: 40px }
+.tip img { flex: none }
+.tip h3 { font-size: 30px; margin-bottom: 4px }
+.controls { text-align: center; color: var(--paper); background: #35284e; border-top: 5px solid #231b39 }
+.controls dl { max-width: 810px; margin: 26px auto; display: grid; grid-template-columns: 1fr 1fr; column-gap: 8% }
+dl div { justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 2px dashed #75628e }
+.controls p { margin: 0 auto 28px; max-width: 39em }
+.controls .button { font-size: 32px }
+footer { justify-content: center; flex-wrap: wrap; gap: 12px 40px; background: #251b39; color: var(--paper); padding: 25px; font-size: 23px }
+footer a:hover { color: var(--gold) }
+.privacy .top { background: #35284e; color: var(--paper) }
+.privacy main { width: min(90%,740px); margin: 48px auto 62px }
+.privacy h1 { font-size: clamp(44px,6vw,68px) }
+.privacy h2 { font-size: 33px; text-align: left; margin: 1em 0 .35em }
+.privacy h2::before,.privacy h2::after { content: none }
+.privacy p { margin-bottom: 1em }
+.privacy main a { color: #633b81; font-weight: 600; overflow-wrap: anywhere }
+@media (max-width: 930px) {
+  .places { gap: 19px }
+  .welcome { width: 48%; left: 1% }
+  .welcome p { font-size: 21px }
+  .button { padding-inline: .62em }
+  .guide, .controls { font-size: 16px }
+  .places h3 { font-size: 30px }
+}
+@media (max-width: 720px) {
+  .scene { height: max(535px,138.333vw) }
+  .scene::before { background: linear-gradient(#1e124726,transparent 58%) }
+  .village { object-position: center }
+  .top { font-size: clamp(18px,5.6vw,27px); padding-inline: 4.5% }
+  .welcome { inset: 0; width: 100%; transform: none; display: flex; align-items: center; flex-direction: column; justify-content: end; pointer-events: none }
+  h1 img { width: 100% }
+  .welcome h1 { width: 78%; position: absolute; top: 21.5% }
+  .welcome p { font-size: clamp(19px,5.45vw,32px); position: absolute; top: 41%; margin: 0 }
+  .welcome .actions { margin-bottom: 9%; pointer-events: auto }
+  .button { font-size: clamp(23px,6.3vw,34px); padding-inline: .76em }
+  .places, .controls dl { grid-template-columns: 1fr; max-width: 490px; margin-inline: auto }
+  .places { gap: 34px }
+  .places h3 { font-size: 34px }
+  .tip { padding: 20px; align-items: flex-start; gap: 10px; max-width: 490px; margin-inline: auto }
+  .tip img { width: 26px }
+  h2 { font-size: clamp(32px,8.5vw,46px) }
+  h2::before,h2::after { margin: 0 .21em }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene::after { animation: none }
+  .button { transition: none }
+}

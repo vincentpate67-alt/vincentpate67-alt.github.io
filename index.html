@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-adsense-account" content="ca-pub-2243403215213328">
+  <title>Amber · Place de l’Étoile — Jeu 3D sur navigateur</title>
+  <meta name="description" content="Explore le village enneigé d’Amber dans ton navigateur. Découvre le lac de Fabien, gagne tes premières pièces sur les terrains et affronte les gardiens de la grotte.">
+  <meta name="theme-color" content="#302348">
+  <link rel="canonical" href="https://vincentpate67-alt.github.io/">
+  <link rel="icon" href="/sapin.svg" type="image/svg+xml">
+  <link rel="preload" href="/amber/jersey.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/village.css">
+  <meta property="og:title" content="Amber · Place de l’Étoile">
+  <meta property="og:description" content="Un village sous la neige, un lac à explorer et six gardiens à défier. Joue dans ton navigateur.">
+  <meta property="og:image" content="https://vincentpate67-alt.github.io/place.jpg">
+  <meta property="og:url" content="https://vincentpate67-alt.github.io/">
+  <meta property="og:type" content="website">
+</head>
+<body>
+  <main>
+    <section class="scene" aria-label="Place de l’Étoile">
+      <picture>
+        <source media="(max-width: 720px)" srcset="/hiver.jpg">
+        <img class="village" src="/place.jpg" alt="" width="1584" height="810" fetchpriority="high">
+      </picture>
+      <header class="top">
+        <span class="location"><img src="/sapin.svg" alt="" width="35" height="36">Place de l’Étoile</span>
+        <a href="#guide">Guide du village <span class="down" aria-hidden="true"></span></a>
+      </header>
+      <div class="welcome">
+        <h1><img src="/amber/amber.png" width="2188" height="718" alt="Amber" fetchpriority="high"></h1>
+        <p>Un village sous la neige, six gardiens à défier.<br>À toi de choisir par où commencer.</p>
+        <div class="actions">
+          <a class="button play" href="/amber/"><span aria-hidden="true"></span>Jouer</a>
+          <a class="button keys" href="#commandes"><svg viewBox="0 0 28 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2 0h24v2h2v16h-2v2H2v-2H0V2h2zm1 3v14h22V3H3zM5 5h3v3H5zm5 0h3v3h-3zm5 0h3v3h-3zm5 0h3v3h-3zM5 10h3v3H5zm5 1h8v3h-8zm10-1h3v3h-3z"/></svg>Commandes</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide wrap" id="guide" aria-labelledby="titre-guide">
+      <h2 id="titre-guide">Tes premières pièces</h2>
+      <p class="intro">Depuis le grand sapin, trois chemins s’offrent à toi. Tu peux tous les essayer les poches vides.</p>
+      <div class="places">
+        <article>
+          <img src="/terrain.jpg" alt="Le panier de basket devant les montagnes enneigées" width="768" height="472">
+          <h3>Les terrains</h3>
+          <p>Derrière le sapin, prends le chemin de gauche pour le foot ou celui de droite pour le basket. Ramasse le ballon près du banc avec <kbd>E</kbd>. Au foot, pose-le avec <kbd>Tab</kbd> avant de tirer.</p>
+          <p>Maintiens le clic droit pour voir le début de la trajectoire. Charge ton tir avec le clic gauche, puis relâche. Pour un dunk, saute juste sous le panier et tire en l’air.</p>
+        </article>
+        <article>
+          <img src="/ponton.jpg" alt="Le ponton du lac, la cascade et le chat dans sa barque" width="768" height="472">
+          <h3>Le lac de Fabien</h3>
+          <p>Longe le terrain de basket jusqu’au ponton. Prends une canne au tonneau avec <kbd>E</kbd>. Vise les remous avec le clic droit, maintiens le clic gauche et relâche pour lancer ta ligne.</p>
+          <p>Quand le bouchon plonge, attends que le curseur passe sur la zone dorée et appuie sur <kbd>Espace</kbd>. Vends ta prise avec <kbd>E</kbd> ou garde-la si tu as l’appli Inventaire.</p>
+        </article>
+        <article>
+          <img src="/tente.jpg" alt="La tente de César à côté du feu de camp" width="768" height="472">
+          <h3>Le camp de César</h3>
+          <p>À ton arrivée sur la place, retourne-toi. Repère le feu près de la tente et appuie sur <kbd>E</kbd> pour appeler César. Parle-lui pour accepter ses trois quêtes du jour.</p>
+          <p>Passe le voir avant de partir jouer. Seules les actions effectuées après avoir accepté une quête comptent. Dès que tu la termines, tu reçois tes pièces.</p>
+        </article>
+      </div>
+      <aside class="tip">
+        <img src="/sapin.svg" alt="" width="44" height="45">
+        <div><h3>De retour sur la place</h3>
+          <p>À gauche du sapin, Jacobin vend des tenues. À droite, Antoine te propose des graines à planter dans son jardin. Pour un défi, passe entre les deux terrains et demande une clé à Arthur dans la grotte.</p></div>
+      </aside>
+    </section>
+
+    <section class="controls" id="commandes" aria-labelledby="titre-commandes">
+      <div class="wrap">
+        <h2 id="titre-commandes">Commandes</h2>
+        <dl>
+          <div><dt>Se déplacer</dt><dd><kbd>ZQSD</kbd> ou <kbd>WASD</kbd></dd></div>
+          <div><dt>Sauter</dt><dd><kbd>Espace</kbd></dd></div>
+          <div><dt>Parler ou interagir</dt><dd><kbd>E</kbd></dd></div>
+          <div><dt>Faire un dash</dt><dd><kbd>Maj</kbd></dd></div>
+          <div><dt>Changer de vue</dt><dd><kbd>V</kbd></dd></div>
+          <div><dt>Ouvrir le téléphone</dt><dd><kbd>Échap</kbd> ou <kbd>↑</kbd></dd></div>
+        </dl>
+        <p>Pour retrouver tous les mouvements, ouvre l’appli Commandes sur le téléphone d’Amber.</p>
+        <a class="button play" href="/amber/"><span aria-hidden="true"></span>Jouer à Amber</a>
+      </div>
+    </section>
+  </main>
+  <footer><span>Amber · Place de l’Étoile</span><a href="/confidentialite.html">Confidentialité</a></footer>
+</body>
+</html>
